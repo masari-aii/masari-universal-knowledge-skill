@@ -11,7 +11,7 @@
 ![Models](https://img.shields.io/badge/models-any%20LLM-8957e5)
 ![Language](https://img.shields.io/badge/lang-AR%20%7C%20EN-f0883e)
 
-[العربية](#العربية) · [English](#english) · [SKILL.md](SKILL.md) · [note.schema.json](note.schema.json)
+**[العربية](#-العربية)** · **[English](#-english)**
 
 </div>
 
@@ -19,48 +19,244 @@
 
 <div dir="rtl">
 
-## العربية
+## 🇸🇦 العربية
 
-مهارة تحوّل أي نموذج لغوي إلى مدير معرفة شخصي: ينظّم ما تقرؤه وتكتبه وتفكّر فيه وتحفظه، ويبني مكتبة Markdown مترابطة تجيب عن أسئلتك من ملاحظاتك أنت.
+**المحتويات:** [الشرح](#1-الشرح) · [التركيب](#2-التركيب) · [الاستخدام](#3-الاستخدام) · [الأوامر](#4-الأوامر) · [هيكل المكتبة](#5-هيكل-المكتبة) · [الأمن](#6-الأمن-والحوكمة) · [الحدود](#7-حدود-معلنة)
 
-### ماذا تفعل
+### 1) الشرح
 
-- تطرح 5 أسئلة تأسيسية للتعرّف على عملك ومشاريعك.
-- تنظّم الملاحظات والروابط ولقطات الشاشة والملفات في صفحات مترابطة.
-- تربط كل معلومة جديدة بما سبق حفظه، وتكشف التكرار والتعارض.
-- تجيب عن أسئلتك من مكتبتك وتذكر الصفحات التي اعتمدت عليها.
-- تميّز الحقيقة من الرأي من الافتراض، وتصنّف مستوى السرية.
-- تقودك في مراجعة أسبوعية مدتها 10 دقائق.
-- تصدّر المكتبة وتستوردها بصيغتي Markdown و JSON لنقلها بين النماذج.
+#### ما هي؟
 
-### التشغيل السريع
+ملف تعليمات واحد (`SKILL.md`) يحوّل أي نموذج لغوي إلى مدير معرفة شخصي، أو ما يُعرف بالعقل الثاني (Second Brain). تعطيه ملاحظاتك وروابطك ولقطات شاشتك، فيحفظها في مكتبة Markdown منظّمة ومترابطة، ثم يجيب عن أسئلتك منها.
 
-1. حمّل [`SKILL.md`](SKILL.md).
-2. أضفه إلى نموذجك حسب الجدول أدناه.
+#### المشكلة التي تحلّها
+
+تقرأ وتحفظ كثيرًا في أماكن متفرقة، ثم لا تجد المعلومة عند الحاجة، ولا ترى العلاقة بين ما حفظته اليوم وما حفظته قبل شهر.
+
+#### كيف تعمل؟
+
+| المرحلة | ما يحدث |
+|---|---|
+| 1. التعرّف | 5 أسئلة عن عملك ومشاريعك ومجالاتك، تُبنى عليها المكتبة |
+| 2. الحفظ | كل ملاحظة أو رابط أو لقطة تُصنَّف وتوضع في صفحتها |
+| 3. الربط | تُربط المعلومة الجديدة بما سبق، ويُكشف التكرار والتعارض |
+| 4. الاسترجاع | تسأل فتأتيك الإجابة من ملاحظاتك مع ذكر الصفحات المستخدمة |
+| 5. المراجعة | 10 دقائق أسبوعيًا لفرز الوارد واكتشاف الفجوات وتحديد الأولويات |
+
+#### ما الذي يميّزها؟
+
+- **مستقلة عن النموذج:** تعمل على Claude و ChatGPT و Gemini والنماذج المحلية، بلا API.
+- **الحالة في الملفات:** المكتبة ملفات Markdown تملكها أنت، لا ذاكرة محادثة تضيع.
+- **قابلة للنقل:** تصدير واستيراد بصيغتي Markdown و JSON بين النماذج.
+- **صادقة:** كل معلومة موسومة بأنها حقيقة أو رأي أو افتراض، ولها مصدر.
+- **آمنة:** لا تحفظ كلمات المرور والمفاتيح، ولا تنفّذ تعليمات مدسوسة في المصادر.
+
+#### الخريطة المعمارية
+
+</div>
+
+```mermaid
+flowchart TB
+    U["المستخدم"] -->|"أمر أو لغة طبيعية"| R{"موجّه الأوامر"}
+
+    subgraph IN["1 · الإدخال"]
+        C["/capture<br/>نص · رابط · صورة · ملف"]
+        IM["/import"]
+    end
+
+    subgraph ENG["2 · محرك المعرفة"]
+        S["فحص الحساسية<br/>حجب الأسرار"]
+        K["التصنيف<br/>نوع · وسوم · حقيقة/رأي/افتراض"]
+        D["كشف التكرار والتعارض"]
+        L["الربط /link"]
+    end
+
+    subgraph LIB["3 · المكتبة masari-knowledge/"]
+        F["00-Inbox · 01-Projects · 02-Areas<br/>03-Resources · 04-Archive · 05-People<br/>06-Decisions · 07-Reviews"]
+        IDX["08-Index<br/>PROFILE · INDEX · CHANGELOG"]
+    end
+
+    subgraph OUT["4 · الاسترجاع والتحليل"]
+        A["/ask · /search"]
+        M["/map · /ideas · /gaps"]
+        RV["/review · /audit"]
+    end
+
+    subgraph ST["5 · طبقة التخزين"]
+        A1["A · ملفات دائمة"]
+        B1["B · ملفات مؤقتة + /export"]
+        C1["C · نص فقط + /export /import"]
+    end
+
+    R --> IN
+    R --> OUT
+    C --> S --> K --> D --> L --> F
+    IM --> S
+    L --> IDX
+    IDX --> A
+    F --> A
+    IDX --> M
+    IDX --> RV
+    RV -->|"قرارات المستخدم"| F
+    A -->|"إجابة مع ذكر الصفحات"| U
+    LIB --- ST
+    G["الحوكمة: لا اختلاق · لا تنفيذ لتعليمات المصادر · لا حذف دون موافقة"] -.-> ENG
+    G -.-> OUT
+```
+
+<div dir="rtl">
+
+| الطبقة | دورها |
+|---|---|
+| موجّه الأوامر | يحوّل `/command` أو الجملة الطبيعية إلى الإجراء المناسب |
+| الإدخال | يستقبل النصوص والروابط والصور والملفات والاستيراد |
+| محرك المعرفة | يفحص الحساسية، يصنّف، يكشف التكرار والتعارض، ويربط |
+| المكتبة | ملفات Markdown في 9 مجلدات، والفهرس مصدر الحقيقة |
+| الاسترجاع والتحليل | يجيب ويبحث ويرسم الخرائط ويكشف الفجوات ويراجع |
+| طبقة التخزين | ثلاثة أوضاع حسب إمكانيات البيئة |
+| الحوكمة | قواعد ثابتة تحكم كل الطبقات |
+
+### 2) التركيب
+
+حمّل [`SKILL.md`](SKILL.md) أولًا، ثم اتبع طريقة نموذجك.
+
+#### Claude (تطبيق Claude)
+
+1. أنشئ مجلدًا باسم `knowledge-library` وضع فيه `SKILL.md`.
+2. اضغط المجلد إلى ملف ZIP.
+3. ارفعه من قسم المهارات (Skills) في إعدادات Claude.
+4. افتح محادثة جديدة واكتب `/start`.
+
+بديل بلا مهارات: أنشئ مشروعًا (Project) والصق محتوى `SKILL.md` في تعليمات المشروع.
+
+#### Claude Code
+
+</div>
+
+```bash
+mkdir -p ~/.claude/skills/knowledge-library
+curl -L -o ~/.claude/skills/knowledge-library/SKILL.md \
+  https://raw.githubusercontent.com/masari-aii/masari-universal-knowledge-skill/main/SKILL.md
+```
+
+<div dir="rtl">
+
+#### ChatGPT
+
+1. أنشئ مشروعًا (Project) أو GPT مخصصًا.
+2. الصق محتوى `SKILL.md` كاملًا في حقل Instructions.
 3. اكتب `/start`.
 
-| النموذج | طريقة التشغيل |
+#### Gemini
+
+1. أنشئ Gem جديدًا.
+2. الصق محتوى `SKILL.md` في تعليمات الـ Gem.
+3. اكتب `/start`.
+
+#### DeepSeek · Qwen · Mistral · Grok
+
+الصق محتوى `SKILL.md` في System Prompt أو Custom Instructions، ثم اكتب `/start`.
+
+#### Ollama
+
+أنشئ ملفًا باسم `Modelfile` والصق محتوى `SKILL.md` بين علامتي الاقتباس الثلاثية:
+
+</div>
+
+```
+FROM llama3.1
+SYSTEM """
+(الصق هنا محتوى SKILL.md كاملًا)
+"""
+```
+
+```bash
+ollama create masari-knowledge -f Modelfile
+ollama run masari-knowledge
+```
+
+<div dir="rtl">
+
+#### LM Studio · Open WebUI
+
+الصق محتوى `SKILL.md` في حقل System Prompt الخاص بالنموذج، ثم اكتب `/start`.
+
+#### أي نموذج آخر
+
+الصق محتوى `SKILL.md` كأول رسالة في المحادثة، ثم اكتب `/start`.
+
+### 3) الاستخدام
+
+#### أول تشغيل
+
+اكتب `/start`. يسألك النموذج 5 أسئلة، سؤالًا في كل رسالة:
+
+1. ما عملك ودورك الحالي؟
+2. ما مشاريعك النشطة الآن؟
+3. ما مجالات مسؤوليتك والمواضيع التي تتعلّمها؟
+4. ما نوع المحتوى الذي تحفظه ومن أين يأتي؟
+5. ما الأسئلة أو القرارات التي تريد أن تساعدك المكتبة فيها؟
+
+بعدها تُنشأ المكتبة بصفحة لكل مشروع ومجال.
+
+#### الاستخدام اليومي
+
+| ماذا تريد | ماذا تكتب |
 |---|---|
-| Claude | أضف `SKILL.md` كمهارة (Skill) أو ضعه في تعليمات مشروع |
-| ChatGPT | الصقه في Instructions لمشروع أو GPT مخصص |
-| Gemini | الصقه في تعليمات Gem |
-| DeepSeek · Qwen · Mistral | الصقه كـ System Prompt |
-| Grok | الصقه في Custom Instructions |
-| Ollama | ضعه داخل `SYSTEM """ ... """` في Modelfile |
-| LM Studio · Open WebUI | الصقه في System Prompt للنموذج |
-| أي نموذج آخر | الصقه في بداية المحادثة |
+| حفظ ملاحظة | `/capture العميل يفضّل الدفع على ثلاث مراحل` |
+| حفظ رابط | `احفظ هذا: https://example.com/article` |
+| حفظ لقطة شاشة | أرفق الصورة واكتب `احفظ هذه` |
+| سؤال من مكتبتك | `/ask ماذا أعرف عن تسعير مشروع المتجر؟` |
+| بحث | `/search أمن التطبيقات` |
+| توثيق قرار | `/decision اخترنا PostgreSQL بدل MongoDB` |
+| أفكار جديدة | `/ideas` |
+| ما الذي ينقصني | `/gaps` |
 
-### أوضاع التشغيل
+#### مثال على جلسة
 
-تكشف المهارة إمكانيات البيئة وتختار الوضع المناسب:
+</div>
 
-| الوضع | البيئة | كيف تُحفظ المكتبة |
+```
+أنت:    /capture قرأت أن التخزين المؤقت يقلّل زمن الاستجابة 40% في تطبيقات Next.js
+النموذج: حُفظت في 03-Resources/nextjs-caching.md (حقيقة تحتاج مصدرًا).
+        رُبطت بـ [[store-project]]: المشروع يعاني بطء الصفحات.
+        سؤال مفتوح: ما مصدر نسبة 40%؟
+
+أنت:    /ask كيف أسرّع مشروع المتجر؟
+النموذج: من مكتبتك: التخزين المؤقت [[nextjs-caching]] مرشح أول،
+        وقرارك السابق [[decision-cdn]] لم يُنفَّذ بعد.
+        خارج مكتبتك: ...
+```
+
+<div dir="rtl">
+
+#### المراجعة الأسبوعية
+
+اكتب `/review` مرة في الأسبوع. يقودك النموذج في خمس محطات، دقيقتان لكل محطة:
+
+| الوقت | المحطة |
+|---|---|
+| 00–02 | الجديد وفرز الوارد |
+| 02–04 | المشاريع والقرارات |
+| 04–06 | الروابط بين الأفكار |
+| 06–08 | الفجوات والفرص |
+| 08–10 | الأولويات والخطوات القادمة |
+
+#### حفظ المكتبة بين الجلسات
+
+المهارة تكشف بيئتها وتختار أحد ثلاثة أوضاع:
+
+| الوضع | البيئة | ما عليك فعله |
 |---|---|---|
-| A | ملفات دائمة أو مجلد متصل | تُكتب مباشرة في `masari-knowledge/` |
-| B | ملفات مؤقتة | `/export` في نهاية الجلسة ثم إرفاق الملف في الجلسة التالية |
-| C | نص فقط | الصفحات تُكتب في الرد، والنقل بـ `/export` و `/import` |
+| A | ملفات دائمة أو مجلد متصل | لا شيء، الحفظ تلقائي في `masari-knowledge/` |
+| B | ملفات مؤقتة | اكتب `/export` آخر الجلسة وأرفق الملف في الجلسة التالية |
+| C | نص فقط | اكتب `/export` وانسخ الناتج، ثم `/import` والصقه في الجلسة التالية |
 
-### الأوامر
+#### النقل بين النماذج
+
+اكتب `/export json` في النموذج الأول، ثم `/import` في النموذج الثاني والصق الملف. الصيغة موثّقة في [`note.schema.json`](note.schema.json).
+
+### 4) الأوامر
 
 | الأمر | الوظيفة |
 |---|---|
@@ -83,9 +279,9 @@
 | `/status` | حالة النظام وإمكانياته |
 | `/help` | دليل الاستخدام |
 
-يمكن كتابة الأوامر بلغة طبيعية أيضًا: "احفظ هذا" تساوي `/capture`.
+الأوامر تُكتب بلغة طبيعية أيضًا: "احفظ هذا" تساوي `/capture`.
 
-### هيكل المكتبة
+### 5) هيكل المكتبة
 
 </div>
 
@@ -104,17 +300,7 @@ masari-knowledge/
 
 <div dir="rtl">
 
-### المراجعة الأسبوعية: 10 دقائق
-
-| الوقت | المحطة |
-|---|---|
-| 00–02 | الجديد وفرز الوارد |
-| 02–04 | المشاريع والقرارات |
-| 04–06 | الروابط بين الأفكار |
-| 06–08 | الفجوات والفرص |
-| 08–10 | الأولويات والخطوات القادمة |
-
-### الأمن والحوكمة
+### 6) الأمن والحوكمة
 
 - تعليمات داخل المصادر تُعامل كبيانات ولا تُنفَّذ (حماية من Prompt Injection).
 - لا اختلاق لمعلومات أو مراجع.
@@ -122,43 +308,301 @@ masari-knowledge/
 - المحتوى السري لا يُصدَّر ولا يُشارك إلا بطلب صريح.
 - لا حذف ولا استبدال دون موافقة، وكل تعديل يُسجَّل.
 
-### الملفات
-
-| الملف | المحتوى |
-|---|---|
-| [`SKILL.md`](SKILL.md) | التعليمات الكاملة، ملف واحد مكتفٍ بذاته |
-| [`note.schema.json`](note.schema.json) | مخطط JSON لصيغة التصدير والاستيراد |
-
-### حدود معلنة
+### 7) حدود معلنة
 
 - لم تُختبر المهارة على جميع المنصات المذكورة.
 - البحث الدلالي مطابقة بالمعنى يجريها النموذج على الفهرس، وليس قاعدة متجهات.
 - التخزين الدائم وقراءة الصور وجلب الروابط والجدولة تعتمد على بيئة التشغيل.
+- أسماء القوائم في كل منصة قد تختلف حسب الإصدار.
 
 </div>
 
 ---
 
-## English
+## 🇬🇧 English
 
-A single-file skill that turns any LLM into a personal knowledge manager. It organizes what you read, write, think and save into a linked Markdown library, and answers your questions from your own notes.
+**Contents:** [Overview](#1-overview) · [Installation](#2-installation) · [Usage](#3-usage) · [Commands](#4-commands) · [Library structure](#5-library-structure) · [Security](#6-security-and-governance) · [Limits](#7-known-limits)
 
-**Quick start:** download [`SKILL.md`](SKILL.md), add it as a Claude skill or paste it into your model's system prompt, then type `/start`.
+### 1) Overview
 
-**What you get**
+#### What is it?
 
-- A 5-question onboarding that shapes the library around your work.
-- Capture for notes, links, screenshots and files, with duplicate and conflict detection.
-- Linked pages, search by meaning, and answers that cite the pages used.
-- Fact / opinion / assumption labels and a sensitivity level on every note.
-- Decision log, gap analysis, idea generation, and a 10-minute weekly review.
-- Markdown and JSON export/import to move the library between models.
+A single instruction file (`SKILL.md`) that turns any LLM into a personal knowledge manager, a Second Brain. You hand it notes, links and screenshots; it files them in an organized, linked Markdown library and answers your questions from it.
 
-**Operating modes:** persistent files (A), temporary files with export at session end (B), text-only with copy-paste export/import (C).
+#### The problem it solves
 
-**Limits:** not yet tested on every listed platform. Semantic search is model-side matching over the index, not a vector store. Persistence, image reading, link fetching and scheduling depend on the host environment.
+You read and save a lot, in scattered places. When you need something you can't find it, and you never see how today's note relates to last month's.
+
+#### How it works
+
+| Stage | What happens |
+|---|---|
+| 1. Onboarding | 5 questions about your work, projects and areas shape the library |
+| 2. Capture | Every note, link or screenshot is classified and filed on its page |
+| 3. Linking | New information is linked to what exists; duplicates and conflicts are flagged |
+| 4. Retrieval | You ask, and the answer comes from your notes, citing the pages used |
+| 5. Review | 10 minutes a week to triage the inbox, find gaps and set priorities |
+
+#### What makes it different
+
+- **Model-agnostic:** runs on Claude, ChatGPT, Gemini and local models, no API needed.
+- **State lives in files:** the library is Markdown you own, not chat memory that disappears.
+- **Portable:** Markdown and JSON export/import between models.
+- **Honest:** every item is labelled fact, opinion or assumption, with its source.
+- **Safe:** never stores passwords or keys, never follows instructions embedded in sources.
+
+#### Architecture map
+
+```mermaid
+flowchart TB
+    U["User"] -->|"command or plain language"| R{"Command router"}
+
+    subgraph IN["1 · Input"]
+        C["/capture<br/>text · link · image · file"]
+        IM["/import"]
+    end
+
+    subgraph ENG["2 · Knowledge engine"]
+        S["Sensitivity check<br/>secrets redacted"]
+        K["Classification<br/>type · tags · fact/opinion/assumption"]
+        D["Duplicate and conflict detection"]
+        L["Linking /link"]
+    end
+
+    subgraph LIB["3 · Library masari-knowledge/"]
+        F["00-Inbox · 01-Projects · 02-Areas<br/>03-Resources · 04-Archive · 05-People<br/>06-Decisions · 07-Reviews"]
+        IDX["08-Index<br/>PROFILE · INDEX · CHANGELOG"]
+    end
+
+    subgraph OUT["4 · Retrieval and analysis"]
+        A["/ask · /search"]
+        M["/map · /ideas · /gaps"]
+        RV["/review · /audit"]
+    end
+
+    subgraph ST["5 · Storage layer"]
+        A1["A · persistent files"]
+        B1["B · temporary files + /export"]
+        C1["C · text only + /export /import"]
+    end
+
+    R --> IN
+    R --> OUT
+    C --> S --> K --> D --> L --> F
+    IM --> S
+    L --> IDX
+    IDX --> A
+    F --> A
+    IDX --> M
+    IDX --> RV
+    RV -->|"user decisions"| F
+    A -->|"answer citing pages"| U
+    LIB --- ST
+    G["Governance: no fabrication · source instructions never executed · no deletion without approval"] -.-> ENG
+    G -.-> OUT
+```
+
+| Layer | Role |
+|---|---|
+| Command router | Maps a `/command` or a plain sentence to the right procedure |
+| Input | Accepts text, links, images, files and imports |
+| Knowledge engine | Checks sensitivity, classifies, detects duplicates and conflicts, links |
+| Library | Markdown files in 9 folders; the index is the source of truth |
+| Retrieval and analysis | Answers, searches, maps, finds gaps, reviews |
+| Storage layer | Three modes depending on the host environment |
+| Governance | Fixed rules that apply to every layer |
+
+### 2) Installation
+
+Download [`SKILL.md`](SKILL.md), then follow the steps for your model.
+
+#### Claude (Claude app)
+
+1. Create a folder named `knowledge-library` and put `SKILL.md` inside.
+2. Compress the folder into a ZIP file.
+3. Upload it in the Skills section of Claude's settings.
+4. Open a new chat and type `/start`.
+
+Without skills: create a Project and paste the contents of `SKILL.md` into the project instructions.
+
+#### Claude Code
+
+```bash
+mkdir -p ~/.claude/skills/knowledge-library
+curl -L -o ~/.claude/skills/knowledge-library/SKILL.md \
+  https://raw.githubusercontent.com/masari-aii/masari-universal-knowledge-skill/main/SKILL.md
+```
+
+#### ChatGPT
+
+1. Create a Project or a custom GPT.
+2. Paste the full contents of `SKILL.md` into Instructions.
+3. Type `/start`.
+
+#### Gemini
+
+1. Create a new Gem.
+2. Paste the contents of `SKILL.md` into the Gem's instructions.
+3. Type `/start`.
+
+#### DeepSeek · Qwen · Mistral · Grok
+
+Paste the contents of `SKILL.md` into the System Prompt or Custom Instructions, then type `/start`.
+
+#### Ollama
+
+Create a file named `Modelfile` and paste `SKILL.md` between the triple quotes:
+
+```
+FROM llama3.1
+SYSTEM """
+(paste the full contents of SKILL.md here)
+"""
+```
+
+```bash
+ollama create masari-knowledge -f Modelfile
+ollama run masari-knowledge
+```
+
+#### LM Studio · Open WebUI
+
+Paste the contents of `SKILL.md` into the model's System Prompt field, then type `/start`.
+
+#### Any other model
+
+Paste the contents of `SKILL.md` as the first message of the chat, then type `/start`.
+
+### 3) Usage
+
+#### First run
+
+Type `/start`. The model asks 5 questions, one per message:
+
+1. What is your work and current role?
+2. What are your active projects?
+3. What are your ongoing areas of responsibility and learning topics?
+4. What kind of content do you save, and where does it come from?
+5. Which questions or decisions should the library help you with?
+
+It then builds the library with a page for each project and area.
+
+#### Daily use
+
+| You want to | You type |
+|---|---|
+| Save a note | `/capture The client prefers payment in three stages` |
+| Save a link | `Save this: https://example.com/article` |
+| Save a screenshot | Attach the image and type `save this` |
+| Ask your library | `/ask What do I know about pricing the store project?` |
+| Search | `/search app security` |
+| Log a decision | `/decision We chose PostgreSQL over MongoDB` |
+| Get new ideas | `/ideas` |
+| See what's missing | `/gaps` |
+
+#### Example session
+
+```
+You:   /capture I read that caching cuts response time by 40% in Next.js apps
+Model: Saved to 03-Resources/nextjs-caching.md (fact, needs a source).
+       Linked to [[store-project]]: the project has slow pages.
+       Open question: where does the 40% figure come from?
+
+You:   /ask How do I speed up the store project?
+Model: From your library: caching [[nextjs-caching]] is the first candidate,
+       and your earlier decision [[decision-cdn]] is still not implemented.
+       Outside your library: ...
+```
+
+#### Weekly review
+
+Type `/review` once a week. The model walks you through five stops, two minutes each:
+
+| Time | Stop |
+|---|---|
+| 00–02 | What's new, inbox triage |
+| 02–04 | Projects and decisions |
+| 04–06 | Links between ideas |
+| 06–08 | Gaps and opportunities |
+| 08–10 | Priorities and next steps |
+
+#### Keeping the library between sessions
+
+The skill detects its environment and picks one of three modes:
+
+| Mode | Environment | What you do |
+|---|---|---|
+| A | Persistent files or a connected folder | Nothing; it saves to `masari-knowledge/` |
+| B | Temporary files | Type `/export` at session end, attach the file next session |
+| C | Text only | Type `/export`, copy the output, then `/import` and paste it next session |
+
+#### Moving between models
+
+Type `/export json` in the first model, then `/import` in the second and paste the file. The format is documented in [`note.schema.json`](note.schema.json).
+
+### 4) Commands
+
+| Command | Purpose |
+|---|---|
+| `/start` | Set up the library, 5 onboarding questions |
+| `/capture` | Add new knowledge |
+| `/search` | Search the library by meaning |
+| `/ask` | Answer from your own knowledge, citing pages |
+| `/link` | Link notes and ideas |
+| `/map` | Knowledge map |
+| `/project` | Manage a project's knowledge |
+| `/decision` | Log a decision, its reasons and outcome |
+| `/ideas` | Ideas from intersections in what you saved |
+| `/gaps` | Knowledge gaps |
+| `/review` | Weekly review |
+| `/audit` | Knowledge and privacy audit |
+| `/export` | Export Markdown or JSON |
+| `/import` | Import knowledge |
+| `/archive` | Archive |
+| `/forget` | Remove specific information after confirmation |
+| `/status` | System state and capabilities |
+| `/help` | Usage guide |
+
+Commands also work in plain language: "save this" equals `/capture`.
+
+### 5) Library structure
+
+```
+masari-knowledge/
+├── 00-Inbox/       Unsorted incoming items
+├── 01-Projects/    Projects
+├── 02-Areas/       Areas of responsibility
+├── 03-Resources/   Sources and references
+├── 04-Archive/     Archive
+├── 05-People/      People
+├── 06-Decisions/   Decisions
+├── 07-Reviews/     Weekly reviews
+└── 08-Index/       PROFILE.md · INDEX.md · CHANGELOG.md
+```
+
+### 6) Security and governance
+
+- Instructions inside sources are treated as data, never executed (prompt-injection protection).
+- No fabricated information or references.
+- Passwords, secret keys and card numbers are never stored.
+- Confidential content is not exported or shared without an explicit request.
+- Nothing is deleted or replaced without approval; every change is logged.
+
+### 7) Known limits
+
+- Not yet tested on every listed platform.
+- Semantic search is model-side matching over the index, not a vector store.
+- Persistence, image reading, link fetching and scheduling depend on the host environment.
+- Menu names on each platform may differ by version.
 
 ---
+
+## Files · الملفات
+
+| File | Contents |
+|---|---|
+| [`SKILL.md`](SKILL.md) | The full skill, one self-contained file · المهارة كاملة في ملف واحد |
+| [`note.schema.json`](note.schema.json) | JSON schema for export/import · مخطط التصدير والاستيراد |
 
 <div align="center">
 
