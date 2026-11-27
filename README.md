@@ -6,7 +6,7 @@
 
 **Your Knowledge. Your Memory. Your Intelligence.**
 
-![Version](https://img.shields.io/badge/version-2.0-1f6feb)
+![Version](https://img.shields.io/badge/version-2.1-1f6feb)
 ![Format](https://img.shields.io/badge/format-SKILL.md-2ea043)
 ![Models](https://img.shields.io/badge/models-any%20LLM-8957e5)
 ![Language](https://img.shields.io/badge/lang-AR%20%7C%20EN-f0883e)
@@ -20,6 +20,8 @@
 <div dir="rtl">
 
 ## 🇸🇦 العربية
+
+**الجديد في 2.1:** مراجعة يومية وشهرية · توافق Obsidian · أداة `kb.py` للتحقق والتحويل · نسخة خفيفة للنماذج الصغيرة · مكتبة نموذجية جاهزة.
 
 **المحتويات:** [الشرح](#1-الشرح) · [التركيب](#2-التركيب) · [الاستخدام](#3-الاستخدام) · [الأوامر](#4-الأوامر) · [هيكل المكتبة](#5-هيكل-المكتبة) · [الأمن](#6-الأمن-والحوكمة) · [الحدود](#7-حدود-معلنة)
 
@@ -256,6 +258,50 @@ ollama run masari-knowledge
 
 اكتب `/export json` في النموذج الأول، ثم `/import` في النموذج الثاني والصق الملف. الصيغة موثّقة في [`note.schema.json`](note.schema.json).
 
+#### المراجعة اليومية والشهرية
+
+- `/daily`: دقيقتان في رسالة واحدة. ما حُفظ اليوم، حجم الوارد، وسؤال واحد عن أهم ما تعلّمته.
+- `/monthly`: حصيلة الشهر، المشاريع المكتملة والمتعثرة، نتائج القرارات، وأهم فجوة للشهر القادم.
+
+#### النسخة الخفيفة للنماذج الصغيرة
+
+النماذج المحلية الصغيرة قد لا تلتزم بملف طويل. استخدم [`SKILL-lite.md`](SKILL-lite.md) بدل `SKILL.md`: ستة أوامر فقط (`/start` `/capture` `/ask` `/review` `/export` `/import`). تعليماته بالإنجليزية لأن النماذج الصغيرة تتبعها أدق، ويرد عليك بلغتك. التصدير منه يُستورد في النسخة الكاملة.
+
+#### البدء من مكتبة نموذجية
+
+لتجربة المهارة قبل إدخال بياناتك: اكتب `/import` والصق محتوى [`example-library.md`](example-library.md). هي مكتبة خيالية لمطوّر مستقل فيها مشروعان وقرار ومراجعة أسبوعية.
+
+#### فتح المكتبة في Obsidian
+
+الروابط بصيغة `[[file-name]]` وخصائص الصفحات بصيغة YAML، فالمكتبة تُفتح في Obsidian كما هي:
+
+1. في الوضع A: افتح مجلد `masari-knowledge/` كـ Vault.
+2. في الوضعين B و C: حوّل ملف التصدير إلى مجلد ثم افتحه:
+
+</div>
+
+```bash
+python kb.py convert export.md masari-knowledge
+```
+
+<div dir="rtl">
+
+#### أداة kb.py
+
+سكربت Python بلا مكتبات خارجية. يقبل المكتبة كمجلد أو ملف تصدير `.md` أو `.json`.
+
+</div>
+
+```bash
+python kb.py validate export.json      # الحقول والقيم وكشف الأسرار المحفوظة بالخطأ
+python kb.py links    masari-knowledge # الروابط المكسورة والصفحات اليتيمة
+python kb.py stats    export.md        # أعداد حسب المجلد والنوع والسرية
+python kb.py index    masari-knowledge masari-knowledge/08-Index/INDEX.md
+python kb.py convert  export.md export.json   # بين مجلد و md و json
+```
+
+<div dir="rtl">
+
 ### 4) الأوامر
 
 | الأمر | الوظيفة |
@@ -271,6 +317,8 @@ ollama run masari-knowledge
 | `/ideas` | أفكار من تقاطع ما حفظته |
 | `/gaps` | الفجوات المعرفية |
 | `/review` | المراجعة الأسبوعية |
+| `/daily` | مراجعة يومية في دقيقتين |
+| `/monthly` | مراجعة شهرية |
 | `/audit` | تدقيق المعرفة والخصوصية |
 | `/export` | تصدير Markdown أو JSON |
 | `/import` | استيراد معرفة |
@@ -310,7 +358,7 @@ masari-knowledge/
 
 ### 7) حدود معلنة
 
-- لم تُختبر المهارة على جميع المنصات المذكورة.
+- لم تُختبر المهارة على جميع المنصات المذكورة. المُختبر فعليًا: `kb.py` على المكتبة النموذجية (تحقق، روابط، تحويل ذهابًا وإيابًا).
 - البحث الدلالي مطابقة بالمعنى يجريها النموذج على الفهرس، وليس قاعدة متجهات.
 - التخزين الدائم وقراءة الصور وجلب الروابط والجدولة تعتمد على بيئة التشغيل.
 - أسماء القوائم في كل منصة قد تختلف حسب الإصدار.
@@ -320,6 +368,8 @@ masari-knowledge/
 ---
 
 ## 🇬🇧 English
+
+**New in 2.1:** daily and monthly reviews · Obsidian compatibility · `kb.py` validation and conversion tool · lite version for small models · ready-made example library.
 
 **Contents:** [Overview](#1-overview) · [Installation](#2-installation) · [Usage](#3-usage) · [Commands](#4-commands) · [Library structure](#5-library-structure) · [Security](#6-security-and-governance) · [Limits](#7-known-limits)
 
@@ -540,6 +590,42 @@ The skill detects its environment and picks one of three modes:
 
 Type `/export json` in the first model, then `/import` in the second and paste the file. The format is documented in [`note.schema.json`](note.schema.json).
 
+#### Daily and monthly reviews
+
+- `/daily`: two minutes, one message. What was saved today, inbox size, and one question about the most important thing you learned.
+- `/monthly`: the month's totals, finished and stalled projects, decision outcomes, and the main gap for next month.
+
+#### Lite version for small models
+
+Small local models may not follow a long file. Use [`SKILL-lite.md`](SKILL-lite.md) instead of `SKILL.md`: six commands only (`/start` `/capture` `/ask` `/review` `/export` `/import`). Its export imports into the full version.
+
+#### Start from an example library
+
+To try the skill before adding your own data: type `/import` and paste [`example-library.md`](example-library.md). It is a fictional freelance developer's library (in Arabic) with two projects, a decision and a weekly review.
+
+#### Open the library in Obsidian
+
+Links use `[[file-name]]` and page properties are YAML, so the library opens in Obsidian as is:
+
+1. Mode A: open the `masari-knowledge/` folder as a vault.
+2. Modes B and C: convert the export to a folder, then open it:
+
+```bash
+python kb.py convert export.md masari-knowledge
+```
+
+#### The kb.py tool
+
+A Python script with no external dependencies. It accepts the library as a folder, a `.md` export or a `.json` export.
+
+```bash
+python kb.py validate export.json      # fields, values, accidentally stored secrets
+python kb.py links    masari-knowledge # broken links and orphan pages
+python kb.py stats    export.md        # counts by folder, kind, sensitivity
+python kb.py index    masari-knowledge masari-knowledge/08-Index/INDEX.md
+python kb.py convert  export.md export.json   # between folder, md and json
+```
+
 ### 4) Commands
 
 | Command | Purpose |
@@ -555,6 +641,8 @@ Type `/export json` in the first model, then `/import` in the second and paste t
 | `/ideas` | Ideas from intersections in what you saved |
 | `/gaps` | Knowledge gaps |
 | `/review` | Weekly review |
+| `/daily` | Two-minute daily review |
+| `/monthly` | Monthly review |
 | `/audit` | Knowledge and privacy audit |
 | `/export` | Export Markdown or JSON |
 | `/import` | Import knowledge |
@@ -590,7 +678,7 @@ masari-knowledge/
 
 ### 7) Known limits
 
-- Not yet tested on every listed platform.
+- Not yet tested on every listed platform. Actually tested: `kb.py` on the example library (validation, links, round-trip conversion).
 - Semantic search is model-side matching over the index, not a vector store.
 - Persistence, image reading, link fetching and scheduling depend on the host environment.
 - Menu names on each platform may differ by version.
@@ -602,6 +690,9 @@ masari-knowledge/
 | File | Contents |
 |---|---|
 | [`SKILL.md`](SKILL.md) | The full skill, one self-contained file · المهارة كاملة في ملف واحد |
+| [`SKILL-lite.md`](SKILL-lite.md) | Lite version for small models · النسخة الخفيفة للنماذج الصغيرة |
+| [`kb.py`](kb.py) | Validate, check links, convert · تحقق وفحص روابط وتحويل |
+| [`example-library.md`](example-library.md) · [`.json`](example-library.json) | Example library · مكتبة نموذجية |
 | [`note.schema.json`](note.schema.json) | JSON schema for export/import · مخطط التصدير والاستيراد |
 
 <div align="center">
