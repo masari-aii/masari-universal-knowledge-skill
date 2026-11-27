@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 830" width="760" height="830" role="img" aria-label="الخريطة المعمارية لمهارة مساري لإدارة المعرفة">
+<title>الخريطة المعمارية لمهارة مساري لإدارة المعرفة</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="5" refY="8" markerWidth="9" markerHeight="9" orient="0"><path d="M1 1 L5 8 L9 1" fill="none" stroke="#8b949e" stroke-width="1.6"/></marker></defs>
+<rect x="1" y="1" width="758" height="828" rx="14" fill="#0d1117" stroke="#30363d"/>
+<rect x="50" y="30" width="150" height="50" rx="10" fill="#161b22" stroke="#6e7681" stroke-width="1.5"/>
+<text x="125" y="61" text-anchor="middle" font-family="Segoe UI, Tahoma, Arial, sans-serif" font-size="17" fill="#e6edf3" direction="rtl">الملفات</text>
+<path d="M125 80 V110" stroke="#8b949e" stroke-width="1.6" fill="none"/>
+<rect x="220" y="30" width="150" height="50" rx="10" fill="#161b22" stroke="#6e7681" stroke-width="1.5"/>
+<text x="295" y="61" text-anchor="middle" font-family="Segoe UI, Tahoma, Arial, sans-serif" font-size="17" fill="#e6edf3" direction="rtl">الصور</text>
+<path d="M295 80 V110" stroke="#8b949e" stroke-width="1.6" fill="none"/>
+<rect x="390" y="30" width="150" height="50" rx="10" fill="#161b22" stroke="#6e7681" stroke-width="1.5"/>
+<text x="465" y="61" text-anchor="middle" font-family="Segoe UI, Tahoma, Arial, sans-serif" font-size="17" fill="#e6edf3" direction="rtl">الروابط</text>
+<path d="M465 80 V110" stroke="#8b949e" stroke-width="1.6" fill="none"/>
+<rect x="560" y="30" width="150" height="50" rx="10" fill="#161b22" stroke="#6e7681" stroke-width="1.5"/>
+<text x="635" y="61" text-anchor="middle" font-family="Segoe UI, Tahoma, Arial, sans-serif" font-size="17" fill="#e6edf3" direction="rtl">الملاحظات</text>
+<path d="M635 80 V110" stroke="#8b949e" stroke-width="1.6" fill="none"/>
+<path d="M125 110 H635" stroke="#8b949e" stroke-width="1.6" fill="none"/>
+<path d="M380 110 V136" stroke="#8b949e" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="70" y="140" width="620" height="74" rx="12" fill="#0f1a2e" stroke="#2f81f7" stroke-width="1.8"/>
+<text x="380" y="171" text-anchor="middle" font-family="Segoe UI, Tahoma, Arial, sans-serif" font-size="18" font-weight="600" fill="#e6edf3" direction="rtl">استقبال المعرفة واستخراج المعلومات</text>
+<text x="380" y="196" text-anchor="middle" font-family="Segoe UI, Tahoma, Arial, sans-serif" font-size="13.5" fill="#9da7b3" direction="ltr">/capture · /import</text>
+<path d="M380 214 V240" stroke="#8b949e" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="70" y="244" width="620" height="74" rx="12" fill="#1a1326" stroke="#8957e5" stroke-width="1.8"/>
+<text x="380" y="275" text-anchor="middle" font-family="Segoe UI, Tahoma, Arial, sans-serif" font-size="18" font-weight="600" fill="#e6edf3" direction="rtl">فحص الحساسية والتصنيف وكشف التكرار والتعارض</text>
+<text x="380" y="300" text-anchor="middle" font-family="Segoe UI, Tahoma, Arial, sans-serif" font-size="13.5" fill="#9da7b3" direction="rtl">حقيقة · رأي · افتراض  |  عام · داخلي · سري</text>
+<path d="M380 318 V344" stroke="#8b949e" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="70" y="348" width="620" height="74" rx="12" fill="#0c1c20" stroke="#1f9aa8" stroke-width="1.8"/>
+<text x="380" y="379" text-anchor="middle" font-family="Segoe UI, Tahoma, Arial, sans-serif" font-size="18" font-weight="600" fill="#e6edf3" direction="rtl">الربط وبناء شبكة المعرفة</text>
+<text x="380" y="404" text-anchor="middle" font-family="Segoe UI, Tahoma, Arial, sans-serif" font-size="13.5" fill="#9da7b3" direction="ltr">/link · /map</text>
+<path d="M380 422 V448" stroke="#8b949e" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="70" y="452" width="620" height="74" rx="12" fill="#0d1f14" stroke="#2ea043" stroke-width="1.8"/>
+<text x="380" y="483" text-anchor="middle" font-family="Segoe UI, Tahoma, Arial, sans-serif" font-size="18" font-weight="600" fill="#e6edf3" direction="rtl">مكتبة المعرفة الشخصية</text>
+<text x="380" y="508" text-anchor="middle" font-family="Segoe UI, Tahoma, Arial, sans-serif" font-size="13.5" fill="#9da7b3" direction="ltr">00-Inbox · 01-Projects · 02-Areas · 03-Resources · … · 08-Index</text>
+<path d="M380 526 V552" stroke="#8b949e" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="70" y="556" width="620" height="74" rx="12" fill="#241a0c" stroke="#d29922" stroke-width="1.8"/>
+<text x="380" y="587" text-anchor="middle" font-family="Segoe UI, Tahoma, Arial, sans-serif" font-size="18" font-weight="600" fill="#e6edf3" direction="rtl">الإجابات والتحليل والمراجعات</text>
+<text x="380" y="612" text-anchor="middle" font-family="Segoe UI, Tahoma, Arial, sans-serif" font-size="13.5" fill="#9da7b3" direction="ltr">/ask · /search · /ideas · /gaps · /daily · /review · /monthly</text>
+<path d="M380 630 V656" stroke="#8b949e" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="70" y="660" width="620" height="74" rx="12" fill="#161b22" stroke="#8b949e" stroke-width="1.8"/>
+<text x="380" y="691" text-anchor="middle" font-family="Segoe UI, Tahoma, Arial, sans-serif" font-size="18" font-weight="600" fill="#e6edf3" direction="rtl">طبقة التخزين والنقل</text>
+<text x="380" y="716" text-anchor="middle" font-family="Segoe UI, Tahoma, Arial, sans-serif" font-size="13.5" fill="#9da7b3" direction="rtl">ملفات دائمة · ملفات مؤقتة مع تصدير · نص فقط مع تصدير واستيراد</text>
+<rect x="70" y="766" width="620" height="40" rx="10" fill="none" stroke="#f85149" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="380" y="791" text-anchor="middle" font-family="Segoe UI, Tahoma, Arial, sans-serif" font-size="12" fill="#ffa198" direction="rtl">الحوكمة: لا اختلاق · لا تنفيذ لتعليمات المصادر · لا حفظ للأسرار · لا حذف دون موافقة</text>
+</svg>

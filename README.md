@@ -57,60 +57,12 @@
 
 </div>
 
-```mermaid
-flowchart TB
-    U["المستخدم"] -->|"أمر أو لغة طبيعية"| R{"موجّه الأوامر"}
-
-    subgraph IN["1 · الإدخال"]
-        C["/capture<br/>نص · رابط · صورة · ملف"]
-        IM["/import"]
-    end
-
-    subgraph ENG["2 · محرك المعرفة"]
-        S["فحص الحساسية<br/>حجب الأسرار"]
-        K["التصنيف<br/>نوع · وسوم · حقيقة/رأي/افتراض"]
-        D["كشف التكرار والتعارض"]
-        L["الربط /link"]
-    end
-
-    subgraph LIB["3 · المكتبة masari-knowledge/"]
-        F["00-Inbox · 01-Projects · 02-Areas<br/>03-Resources · 04-Archive · 05-People<br/>06-Decisions · 07-Reviews"]
-        IDX["08-Index<br/>PROFILE · INDEX · CHANGELOG"]
-    end
-
-    subgraph OUT["4 · الاسترجاع والتحليل"]
-        A["/ask · /search"]
-        M["/map · /ideas · /gaps"]
-        RV["/review · /audit"]
-    end
-
-    subgraph ST["5 · طبقة التخزين"]
-        A1["A · ملفات دائمة"]
-        B1["B · ملفات مؤقتة + /export"]
-        C1["C · نص فقط + /export /import"]
-    end
-
-    R --> IN
-    R --> OUT
-    C --> S --> K --> D --> L --> F
-    IM --> S
-    L --> IDX
-    IDX --> A
-    F --> A
-    IDX --> M
-    IDX --> RV
-    RV -->|"قرارات المستخدم"| F
-    A -->|"إجابة مع ذكر الصفحات"| U
-    LIB --- ST
-    G["الحوكمة: لا اختلاق · لا تنفيذ لتعليمات المصادر · لا حذف دون موافقة"] -.-> ENG
-    G -.-> OUT
-```
+<p align="center"><img src="architecture-ar.svg" alt="الخريطة المعمارية" width="680"></p>
 
 <div dir="rtl">
 
 | الطبقة | دورها |
 |---|---|
-| موجّه الأوامر | يحوّل `/command` أو الجملة الطبيعية إلى الإجراء المناسب |
 | الإدخال | يستقبل النصوص والروابط والصور والملفات والاستيراد |
 | محرك المعرفة | يفحص الحساسية، يصنّف، يكشف التكرار والتعارض، ويربط |
 | المكتبة | ملفات Markdown في 9 مجلدات، والفهرس مصدر الحقيقة |
@@ -403,58 +355,10 @@ You read and save a lot, in scattered places. When you need something you can't 
 
 #### Architecture map
 
-```mermaid
-flowchart TB
-    U["User"] -->|"command or plain language"| R{"Command router"}
-
-    subgraph IN["1 · Input"]
-        C["/capture<br/>text · link · image · file"]
-        IM["/import"]
-    end
-
-    subgraph ENG["2 · Knowledge engine"]
-        S["Sensitivity check<br/>secrets redacted"]
-        K["Classification<br/>type · tags · fact/opinion/assumption"]
-        D["Duplicate and conflict detection"]
-        L["Linking /link"]
-    end
-
-    subgraph LIB["3 · Library masari-knowledge/"]
-        F["00-Inbox · 01-Projects · 02-Areas<br/>03-Resources · 04-Archive · 05-People<br/>06-Decisions · 07-Reviews"]
-        IDX["08-Index<br/>PROFILE · INDEX · CHANGELOG"]
-    end
-
-    subgraph OUT["4 · Retrieval and analysis"]
-        A["/ask · /search"]
-        M["/map · /ideas · /gaps"]
-        RV["/review · /audit"]
-    end
-
-    subgraph ST["5 · Storage layer"]
-        A1["A · persistent files"]
-        B1["B · temporary files + /export"]
-        C1["C · text only + /export /import"]
-    end
-
-    R --> IN
-    R --> OUT
-    C --> S --> K --> D --> L --> F
-    IM --> S
-    L --> IDX
-    IDX --> A
-    F --> A
-    IDX --> M
-    IDX --> RV
-    RV -->|"user decisions"| F
-    A -->|"answer citing pages"| U
-    LIB --- ST
-    G["Governance: no fabrication · source instructions never executed · no deletion without approval"] -.-> ENG
-    G -.-> OUT
-```
+<p align="center"><img src="architecture-en.svg" alt="Architecture map" width="680"></p>
 
 | Layer | Role |
 |---|---|
-| Command router | Maps a `/command` or a plain sentence to the right procedure |
 | Input | Accepts text, links, images, files and imports |
 | Knowledge engine | Checks sensitivity, classifies, detects duplicates and conflicts, links |
 | Library | Markdown files in 9 folders; the index is the source of truth |
