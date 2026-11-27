@@ -23,7 +23,7 @@
 
 **الجديد في 2.1:** مراجعة يومية وشهرية · توافق Obsidian · أداة `kb.py` للتحقق والتحويل · نسخة خفيفة للنماذج الصغيرة · مكتبة نموذجية جاهزة.
 
-**المحتويات:** [الشرح](#1-الشرح) · [التركيب](#2-التركيب) · [الاستخدام](#3-الاستخدام) · [الأوامر](#4-الأوامر) · [هيكل المكتبة](#5-هيكل-المكتبة) · [الأمن](#6-الأمن-والحوكمة) · [الحدود](#7-حدود-معلنة)
+**المحتويات:** [الشرح](#1-الشرح) · [التركيب](#2-التركيب) · [الاستخدام](#3-الاستخدام) · [أوامر التحكم](#4-أوامر-التحكم-بالمهارة) · [هيكل المكتبة](#5-هيكل-المكتبة) · [الأمن](#6-الأمن-والحوكمة) · [الحدود](#7-حدود-معلنة)
 
 ### 1) الشرح
 
@@ -254,29 +254,29 @@ python kb.py convert  export.md export.json   # بين مجلد و md و json
 
 <div dir="rtl">
 
-### 4) الأوامر
+### 4) أوامر التحكم بالمهارة
 
 | الأمر | الوظيفة |
 |---|---|
-| `/start` | تأسيس المكتبة والأسئلة الخمسة |
+| `/start` | تأسيس المكتبة الشخصية |
 | `/capture` | إضافة معرفة جديدة |
-| `/search` | بحث بالمعنى داخل المكتبة |
-| `/ask` | إجابة من معرفتك الشخصية مع ذكر الصفحات |
+| `/search` | البحث داخل المكتبة |
+| `/ask` | الإجابة باستخدام المعرفة الشخصية |
 | `/link` | ربط المعلومات والأفكار |
-| `/map` | خريطة معرفية |
-| `/project` | إدارة معرفة مشروع |
-| `/decision` | توثيق قرار وأسبابه ونتيجته |
-| `/ideas` | أفكار من تقاطع ما حفظته |
-| `/gaps` | الفجوات المعرفية |
+| `/map` | إنشاء خريطة معرفية |
+| `/project` | إدارة معرفة المشروع |
+| `/decision` | تسجيل القرارات |
+| `/ideas` | ابتكار أفكار من المعرفة المتراكمة |
+| `/gaps` | اكتشاف الفجوات المعرفية |
 | `/review` | المراجعة الأسبوعية |
-| `/daily` | مراجعة يومية في دقيقتين |
-| `/monthly` | مراجعة شهرية |
+| `/daily` | المراجعة اليومية في دقيقتين |
+| `/monthly` | المراجعة الشهرية |
 | `/audit` | تدقيق المعرفة والخصوصية |
-| `/export` | تصدير Markdown أو JSON |
-| `/import` | استيراد معرفة |
-| `/archive` | أرشفة |
-| `/forget` | إزالة معلومات محددة بعد التأكيد |
-| `/status` | حالة النظام وإمكانياته |
+| `/export` | تصدير المكتبة |
+| `/import` | استيراد المعرفة |
+| `/archive` | أرشفة المعلومات |
+| `/forget` | طلب إزالة معلومات محددة |
+| `/status` | معرفة حالة النظام وإمكانياته |
 | `/help` | دليل الاستخدام |
 
 الأوامر تُكتب بلغة طبيعية أيضًا: "احفظ هذا" تساوي `/capture`.
@@ -323,7 +323,7 @@ masari-knowledge/
 
 **New in 2.1:** daily and monthly reviews · Obsidian compatibility · `kb.py` validation and conversion tool · lite version for small models · ready-made example library.
 
-**Contents:** [Overview](#1-overview) · [Installation](#2-installation) · [Usage](#3-usage) · [Commands](#4-commands) · [Library structure](#5-library-structure) · [Security](#6-security-and-governance) · [Limits](#7-known-limits)
+**Contents:** [Overview](#1-overview) · [Installation](#2-installation) · [Usage](#3-usage) · [Commands](#4-skill-control-commands) · [Library structure](#5-library-structure) · [Security](#6-security-and-governance) · [Limits](#7-known-limits)
 
 ### 1) Overview
 
@@ -530,7 +530,7 @@ python kb.py index    masari-knowledge masari-knowledge/08-Index/INDEX.md
 python kb.py convert  export.md export.json   # between folder, md and json
 ```
 
-### 4) Commands
+### 4) Skill control commands
 
 | Command | Purpose |
 |---|---|
