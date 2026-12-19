@@ -6,7 +6,7 @@
 
 **Your Knowledge. Your Memory. Your Intelligence.**
 
-![Version](https://img.shields.io/badge/version-2.1-1f6feb)
+![Version](https://img.shields.io/badge/version-3.0-1f6feb)
 ![Format](https://img.shields.io/badge/format-SKILL.md-2ea043)
 ![Models](https://img.shields.io/badge/models-any%20LLM-8957e5)
 ![Language](https://img.shields.io/badge/lang-AR%20%7C%20EN-f0883e)
@@ -21,7 +21,32 @@
 
 ## 🇸🇦 العربية
 
-**الجديد في 2.1:** مراجعة يومية وشهرية · توافق Obsidian · أداة `kb.py` للتحقق والتحويل · نسخة خفيفة للنماذج الصغيرة · مكتبة نموذجية جاهزة.
+### إصدار 3.0 · البحث ومقارنة المواقع
+
+[مهارة دراسة الجدوى](skills/feasibility-study/SKILL.md) · [ملف Excel للمناطق](skills/feasibility-study/saudi.xlsx) · [جدول المناطق الـ13](skills/feasibility-study/saudi.md)
+
+في Excel استخدم ورقة «مقارنة المناطق» للتغطية الوطنية أو «مواقع مختارة» لإدخال البدائل من القائمة المنسدلة. القالب لجمع بيانات المواقع ومخرجات النموذج المالي. لا يحتوي أسعارًا أو تقديرات جاهزة. أدخل المحافظة والمدينة يدويًا وتحقق من تبعيتهما للمنطقة.
+
+```bash
+python kb.py regions
+python kb.py feasibility --region "مكة المكرمة" --governorate جدة --city جدة
+python kb.py feasibility --region الرياض --region الشرقية --out comparison.md
+python kb.py feasibility --all --out national.md
+python kb.py search example-library.json "أمان"
+python kb.py audit example-library.md
+python kb.py autolink example-library.json linked.json
+python kb.py convert linked.json obsidian-vault
+python -m pip install -r requirements-export.txt
+python kb.py export linked.json library.pdf
+python kb.py export linked.json library.docx
+python -m unittest -v
+```
+
+يعمل البحث محليًا بتوحيد الكتابة وقاموس مرادفات عربي وإنجليزي محدود، ويرجّح العنوان ثم الوسوم والبيانات الوصفية ثم النص. أضف حقلي `client` و`project` الاختياريين إلى الملاحظة للتصفية بالاسم المطابق عبر `--client` و`--project` في البحث والمراجعة والتصدير. راجع السرية قبل المشاركة، فالتصدير يشمل جميع الملاحظات المطابقة بمحتواها النصي بما فيه علامات Markdown. يتطلب PDF مكتبات النظام الخاصة بـ WeasyPrint وخطًا عربيًا.
+
+تقارن المراجعة أزواج الملاحظات داخل نفس نطاق العميل والمشروع والسرية. تُعد القيم الغائبة متساوية، فصنّف المكتبة أولًا. تُعرض النصوص المتطابقة أو المتقاربة، والقيم المختلفة لحقول مثل «السعر: 100» في الملاحظات ذات الصلة للمراجعة البشرية. يضيف الربط روابط متبادلة عند اشتراك العناوين والوسوم في مفهومين أو مفهوم واحد داخل مشروع محدد. احفظ النتائج في نسخة جديدة وافتح المجلد المحوّل في Obsidian. يظل تنسيق البيانات `masari-knowledge/2.0` متوافقًا.
+
+**إصدار 2.1:** مراجعة يومية وشهرية · توافق Obsidian · أداة `kb.py` للتحقق والتحويل · نسخة خفيفة للنماذج الصغيرة · مكتبة نموذجية جاهزة.
 
 **المحتويات:** [الشرح](#1-الشرح) · [التركيب](#2-التركيب) · [الاستخدام](#3-الاستخدام) · [أوامر التحكم](#4-أوامر-التحكم-بالمهارة) · [هيكل المكتبة](#5-هيكل-المكتبة) · [الأمن](#6-الأمن-والحوكمة) · [الحدود](#7-حدود-معلنة)
 
@@ -240,7 +265,7 @@ python kb.py convert export.md masari-knowledge
 
 #### أداة kb.py
 
-سكربت Python بلا مكتبات خارجية. يقبل المكتبة كمجلد أو ملف تصدير `.md` أو `.json`.
+تعمل الأوامر الأساسية بمكتبة Python القياسية. يقبل المكتبة كمجلد أو ملف تصدير `.md` أو `.json`.
 
 </div>
 
@@ -321,7 +346,9 @@ masari-knowledge/
 
 ## 🇬🇧 English
 
-**New in 2.1:** daily and monthly reviews · Obsidian compatibility · `kb.py` validation and conversion tool · lite version for small models · ready-made example library.
+**3.0** adds local Arabic/English keyword and synonym search, optional exact client/project filters, pairwise duplicate and structured conflict review, and automatic links in a new JSON copy. The Saudi feasibility templates cover 13 administrative regions. See the commands above. Install `requirements-export.txt` for PDF and Word only. PDF needs Pango and an Arabic font. Review confidential notes before sharing exports.
+
+**2.1:** daily and monthly reviews · Obsidian compatibility · `kb.py` validation and conversion tool · lite version for small models · ready-made example library.
 
 **Contents:** [Overview](#1-overview) · [Installation](#2-installation) · [Usage](#3-usage) · [Commands](#4-skill-control-commands) · [Library structure](#5-library-structure) · [Security](#6-security-and-governance) · [Limits](#7-known-limits)
 
@@ -520,7 +547,7 @@ python kb.py convert export.md masari-knowledge
 
 #### The kb.py tool
 
-A Python script with no external dependencies. It accepts the library as a folder, a `.md` export or a `.json` export.
+Core commands use the Python standard library. It accepts the library as a folder, a `.md` export or a `.json` export.
 
 ```bash
 python kb.py validate export.json      # fields, values, accidentally stored secrets
