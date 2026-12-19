@@ -6,7 +6,7 @@
 
 **Your Knowledge. Your Memory. Your Intelligence.**
 
-![Version](https://img.shields.io/badge/version-3.0-1f6feb)
+![Version](https://img.shields.io/badge/version-3.1-1f6feb)
 ![Format](https://img.shields.io/badge/format-SKILL.md-2ea043)
 ![Models](https://img.shields.io/badge/models-any%20LLM-8957e5)
 ![Language](https://img.shields.io/badge/lang-AR%20%7C%20EN-f0883e)
@@ -20,6 +20,20 @@
 <div dir="rtl">
 
 ## 🇸🇦 العربية
+
+### إصدار 3.1 · اكتشاف المنافسين
+
+حدّد النشاط وإحداثيات موقع المشروع ونصف القطر بالمتر. ضع `competitors.py` بجوار `kb.py`. يعمل المثال الأول محليًا بأسماء وإحداثيات ومعرّفات وهمية للتجربة فقط. المثال الثاني يرسل الموقع والأنشطة إلى خدمة Overpass العامة ويكتب ملف CSV جديدًا متوافقًا مع Excel.
+
+```bash
+python kb.py competitors مقهى --lat 24.7136 --lon 46.6753 --radius 500 --alternative مخبز --input skills/feasibility-study/example-overpass.json
+python kb.py competitors مقهى --lat 24.7136 --lon 46.6753 --radius 1500 --alternative مخبز --live --out candidates.csv
+python kb.py competitors --help
+```
+
+يمكن تكرار `--alternative` وتحديد نشاط بوسم مثل `shop=books`. النطاق الافتراضي 2000 متر والحد الأقصى 10000 متر. يقبل `--input` استجابة Overpass JSON تحتوي إحداثيات النقاط ومراكز المساحات عبر `out center;`. المسافات بخط مستقيم. يطابق التصنيف وسوم النشاط ويزيل تكرار معرّف الخريطة فقط. تحقّق من الفروع والتشغيل والأسعار قبل إدراجها في الدراسة. غياب النتائج لا ينفي وجود منافسين.
+
+البيانات الحية من [© مساهمي OpenStreetMap](https://www.openstreetmap.org/copyright) وتختلف التغطية حسب الموقع.
 
 ### إصدار 3.0 · البحث ومقارنة المواقع
 
@@ -345,6 +359,8 @@ masari-knowledge/
 ---
 
 ## 🇬🇧 English
+
+**3.1** adds nearby competitor discovery. Run the examples above with a saved Overpass JSON response or opt into sending coordinates and activity tags to the public Overpass API with `--live`. Results are candidates by straight-line distance. Verify each branch before use.
 
 **3.0** adds local Arabic/English keyword and synonym search, optional exact client/project filters, pairwise duplicate and structured conflict review, and automatic links in a new JSON copy. The Saudi feasibility templates cover 13 administrative regions. See the commands above. Install `requirements-export.txt` for PDF and Word only. PDF needs Pango and an Arabic font. Review confidential notes before sharing exports.
 

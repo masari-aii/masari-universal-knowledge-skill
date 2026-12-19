@@ -1,0 +1,9 @@
+{
+  "synthetic": true,
+  "description": "Synthetic test data only. All names, positions and identifiers are fictional.",
+  "elements": [
+    {"type":"node","id":1,"lat":24.714,"lon":46.6753,"tags":{"amenity":"cafe","name:ar":"مقهى تجريبي أ"}},
+    {"type":"way","id":2,"center":{"lat":24.716,"lon":46.6753},"tags":{"shop":"bakery","name":"مخبز تجريبي ب"}},
+    {"type":"node","id":3,"lat":24.8,"lon":46.6753,"tags":{"amenity":"cafe","name":"خارج النطاق"}}
+  ]
+}

@@ -7,6 +7,7 @@ Only PDF and Word need optional packages. A library can be given in any of three
   - a JSON export     export.json (see note.schema.json)
 
 Usage:
+  python kb.py competitors ACTIVITY --lat LAT --lon LON (--live | --input FILE) [--out NEW.csv]
   python kb.py regions
   python kb.py feasibility (--region NAME ... | --all) [--city CITY] [--governorate NAME] [--out NEW.md]
   python kb.py search SRC QUERY [--project NAME] [--client NAME]
@@ -493,6 +494,9 @@ def main(argv):
         sys.stdout.reconfigure(encoding="utf-8")
     except Exception:
         pass
+    if argv[1:2] == ["competitors"]:
+        import competitors
+        return competitors.main(argv[2:])
     if argv[1:] == ["regions"]:
         print("\n".join(REGIONS))
         return 0

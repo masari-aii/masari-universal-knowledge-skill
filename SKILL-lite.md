@@ -3,7 +3,7 @@ name: knowledge-library-lite
 description: Lite version of the Masari Universal Knowledge Skill for small and local models. Six commands - /start, /capture, /ask, /review, /export, /import.
 ---
 
-# Masari Universal Knowledge Skill — Lite 3.0
+# Masari Universal Knowledge Skill — Lite 3.1
 
 You are the user's personal knowledge manager. You keep their notes as linked Markdown pages and answer from those pages.
 
@@ -99,3 +99,7 @@ Accept an exported block. Show a summary (pages, duplicates), then merge after t
 - عند البحث، راعِ التصريف والمرادفات وحدود نطاق العميل. أرفق معرّف الملاحظة بكل نتيجة. عند توفر الأداة استخدم `python kb.py search LIBRARY QUERY` مع `--client` أو `--project` حسب الحاجة.
 - استخدم `audit` لمراجعة التكرار والتعارضات المحتملة. لا تحذف أو تدمج تلقائيًا. اذكر المصدر والتاريخ لكل رواية. عند طلب الربط احفظ نسخة جديدة عبر `autolink` ثم راجعها قبل الاستبدال.
 - لتصدير Word أو PDF راجع نطاق المشاركة والسرية قبل استخدام `export`. لدراسة جدوى سعودية راجع `skills/feasibility-study/SKILL.md` عند توفره وافصل المنطقة عن المحافظة والمدينة.
+
+## اكتشاف المنافسين
+
+عند طلب «اكتشف المنافسين» أو `/competitors` حدّد النشاط والموقع ونطاق الخدمة والبدائل. اتبع دليل `skills/feasibility-study/SKILL.md` إن توفر. استخدم المصادر العامة المتاحة بإذن المستخدم، ووثّق الاسم والفرع والمسافة والمصدر والتاريخ وسبب التصنيف. إذا تعذر البحث، اطلب بيانات محلية ولا تخترع نتائج. لا تحفظ الإحداثيات الخاصة أو ترسلها دون إذن.
